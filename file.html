@@ -1,0 +1,1397 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nature Paradise</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Georgia', serif;
+            overflow-x: hidden;
+        }
+
+        /* ============ NAVBAR ============ */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(0, 0, 0, 0.7);
+            backdrop-filter: blur(10px);
+            padding: 15px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 1000;
+        }
+
+        nav .logo {
+            color: #fff;
+            font-size: 22px;
+            font-weight: bold;
+            text-decoration: none;
+        }
+
+        nav .logo span {
+            color: #f39c12;
+        }
+
+        .hamburger {
+            display: none;
+            flex-direction: column;
+            gap: 5px;
+            cursor: pointer;
+            z-index: 1001;
+        }
+
+        .hamburger span {
+            width: 28px;
+            height: 3px;
+            background: #fff;
+            border-radius: 3px;
+            transition: 0.3s;
+        }
+
+        .hamburger.active span:nth-child(1) {
+            transform: rotate(45deg) translate(5px, 6px);
+        }
+
+        .hamburger.active span:nth-child(2) {
+            opacity: 0;
+        }
+
+        .hamburger.active span:nth-child(3) {
+            transform: rotate(-45deg) translate(5px, -6px);
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            gap: 25px;
+        }
+
+        nav ul li a {
+            color: #fff;
+            text-decoration: none;
+            font-size: 15px;
+            transition: color 0.3s;
+        }
+
+        nav ul li a:hover {
+            color: #f39c12;
+        }
+
+        /* ============ HERO ============ */
+        .hero {
+            position: relative;
+            height: 100vh;
+            min-height: 600px;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .hero .sky {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(
+                to bottom,
+                #0a0a2e 0%,
+                #1a1a4e 15%,
+                #4a2070 30%,
+                #c0392b 50%,
+                #e67e22 65%,
+                #f39c12 75%,
+                #f1c40f 85%,
+                #ffeaa7 95%
+            );
+        }
+
+        .sun-hero {
+            position: absolute;
+            bottom: 25%;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            background: radial-gradient(circle, #fff5c0, #f39c12, #e74c3c);
+            box-shadow: 0 0 60px #f39c12, 0 0 120px #e67e22, 0 0 200px #e74c3c;
+            animation: sunPulse 4s ease-in-out infinite;
+        }
+
+        @keyframes sunPulse {
+            0%, 100% { box-shadow: 0 0 60px #f39c12, 0 0 120px #e67e22, 0 0 200px #e74c3c; }
+            50% { box-shadow: 0 0 80px #f39c12, 0 0 160px #e67e22, 0 0 260px #e74c3c; }
+        }
+
+        .sun-reflection {
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 250px;
+            height: 25%;
+            background: linear-gradient(to bottom, rgba(243, 156, 18, 0.4), transparent);
+            clip-path: polygon(35% 0%, 65% 0%, 80% 100%, 20% 100%);
+        }
+
+        /* Clouds */
+        .cloud {
+            position: absolute;
+            background: rgba(255, 255, 255, 0.15);
+            border-radius: 50px;
+        }
+
+        .cloud1 {
+            top: 15%;
+            left: -200px;
+            width: 130px;
+            height: 35px;
+            animation: cloudMove 25s linear infinite;
+        }
+
+        .cloud2 {
+            top: 25%;
+            left: -300px;
+            width: 170px;
+            height: 45px;
+            animation: cloudMove 35s linear infinite 5s;
+        }
+
+        .cloud3 {
+            top: 10%;
+            left: -150px;
+            width: 100px;
+            height: 30px;
+            animation: cloudMove 30s linear infinite 10s;
+        }
+
+        @keyframes cloudMove {
+            from { transform: translateX(0); }
+            to { transform: translateX(calc(100vw + 400px)); }
+        }
+
+        /* Stars */
+        .stars {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 40%;
+        }
+
+        .star {
+            position: absolute;
+            background: #fff;
+            border-radius: 50%;
+            animation: twinkle 2s ease-in-out infinite;
+        }
+
+        @keyframes twinkle {
+            0%, 100% { opacity: 0.3; }
+            50% { opacity: 1; }
+        }
+
+        /* Mountain silhouettes */
+        .mountain-back {
+            position: absolute;
+            bottom: 0;
+            width: 100%;
+            height: 35%;
+            background: #1a1a2e;
+            clip-path: polygon(0% 100%, 0% 60%, 10% 40%, 20% 55%, 30% 25%, 40% 45%, 50% 15%, 60% 40%, 70% 30%, 80% 50%, 90% 20%, 100% 45%, 100% 100%);
+        }
+
+        .mountain-front {
+            position: absolute;
+            bottom: 0;
+            width: 100%;
+            height: 28%;
+            background: #0d0d1a;
+            clip-path: polygon(0% 100%, 0% 70%, 15% 45%, 25% 60%, 35% 35%, 50% 55%, 60% 30%, 75% 50%, 85% 40%, 100% 60%, 100% 100%);
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 10;
+            text-align: center;
+            padding: 0 20px;
+        }
+
+        .hero-content h1 {
+            font-size: clamp(36px, 8vw, 72px);
+            color: #fff;
+            text-shadow: 2px 2px 20px rgba(0, 0, 0, 0.5);
+            margin-bottom: 15px;
+            animation: fadeInDown 1.5s ease;
+        }
+
+        .hero-content p {
+            font-size: clamp(14px, 3vw, 22px);
+            color: #fff;
+            text-shadow: 1px 1px 10px rgba(0, 0, 0, 0.5);
+            margin-bottom: 25px;
+            animation: fadeInUp 1.5s ease 0.5s both;
+        }
+
+        .btn {
+            padding: 14px 35px;
+            background: linear-gradient(135deg, #f39c12, #e74c3c);
+            color: #fff;
+            border: none;
+            border-radius: 50px;
+            font-size: clamp(14px, 2.5vw, 18px);
+            cursor: pointer;
+            text-decoration: none;
+            transition: transform 0.3s, box-shadow 0.3s;
+            animation: fadeInUp 1.5s ease 1s both;
+            display: inline-block;
+        }
+
+        .btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 10px 30px rgba(243, 156, 18, 0.4);
+        }
+
+        @keyframes fadeInDown {
+            from { opacity: 0; transform: translateY(-50px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(50px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* ============ SECTIONS ============ */
+        section {
+            padding: clamp(60px, 10vw, 100px) clamp(15px, 5vw, 50px);
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: clamp(28px, 6vw, 48px);
+            margin-bottom: 15px;
+            color: #2c3e50;
+        }
+
+        .section-subtitle {
+            text-align: center;
+            font-size: clamp(14px, 2.5vw, 18px);
+            color: #7f8c8d;
+            margin-bottom: 50px;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+            padding: 0 15px;
+        }
+
+        /* ============ SUN SECTION ============ */
+        #sun {
+            background: linear-gradient(135deg, #ffecd2, #fcb69f);
+            overflow: hidden;
+        }
+
+        .sun-scene {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 40px;
+            flex-wrap: wrap;
+        }
+
+        .sun-animation {
+            position: relative;
+            width: clamp(200px, 40vw, 300px);
+            height: clamp(200px, 40vw, 300px);
+            flex-shrink: 0;
+        }
+
+        .sun-circle {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: clamp(80px, 15vw, 120px);
+            height: clamp(80px, 15vw, 120px);
+            background: radial-gradient(circle, #fff9c4, #f39c12);
+            border-radius: 50%;
+            box-shadow: 0 0 40px #f39c12, 0 0 80px #e67e22;
+            animation: sunGlow 3s ease-in-out infinite;
+        }
+
+        @keyframes sunGlow {
+            0%, 100% { box-shadow: 0 0 40px #f39c12, 0 0 80px #e67e22; }
+            50% { box-shadow: 0 0 60px #f39c12, 0 0 120px #e67e22; }
+        }
+
+        .sun-ray {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 3px;
+            height: clamp(40px, 8vw, 60px);
+            background: linear-gradient(to top, #f39c12, transparent);
+            transform-origin: bottom center;
+            border-radius: 2px;
+        }
+
+        .sun-info {
+            max-width: 500px;
+            padding: 0 10px;
+        }
+
+        .sun-info h3 {
+            font-size: clamp(22px, 4vw, 32px);
+            color: #e67e22;
+            margin-bottom: 15px;
+        }
+
+        .sun-info p {
+            font-size: clamp(14px, 2vw, 17px);
+            line-height: 1.8;
+            color: #5a3e1b;
+        }
+
+        /* ============ MOUNTAIN SECTION ============ */
+        #mountains {
+            background: linear-gradient(to bottom, #2c3e50, #3498db);
+            color: #fff;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .mountains-scene {
+            position: relative;
+            width: 100%;
+            max-width: 900px;
+            height: clamp(200px, 40vw, 400px);
+            margin-top: 30px;
+        }
+
+        .mtn {
+            position: absolute;
+            bottom: 0;
+        }
+
+        .mtn1 {
+            left: 5%;
+            border-left: clamp(80px, 18vw, 180px) solid transparent;
+            border-right: clamp(80px, 18vw, 180px) solid transparent;
+            border-bottom: clamp(150px, 30vw, 320px) solid #5d6d7e;
+        }
+
+        .mtn2 {
+            left: 25%;
+            border-left: clamp(100px, 22vw, 220px) solid transparent;
+            border-right: clamp(100px, 22vw, 220px) solid transparent;
+            border-bottom: clamp(180px, 36vw, 380px) solid #7f8c8d;
+            z-index: 1;
+        }
+
+        .mtn3 {
+            right: 0%;
+            border-left: clamp(70px, 16vw, 160px) solid transparent;
+            border-right: clamp(70px, 16vw, 160px) solid transparent;
+            border-bottom: clamp(130px, 26vw, 280px) solid #4a6274;
+        }
+
+        .mtn-snow {
+            position: absolute;
+            bottom: 0;
+            width: 0;
+            height: 0;
+        }
+
+        .mtn-snow1 {
+            left: calc(5% + clamp(80px, 18vw, 180px));
+            bottom: clamp(150px, 30vw, 320px);
+            transform: translateX(-50%);
+            border-left: clamp(25px, 5vw, 50px) solid transparent;
+            border-right: clamp(25px, 5vw, 50px) solid transparent;
+            border-bottom: clamp(40px, 8vw, 90px) solid #ecf0f1;
+        }
+
+        .mtn-snow2 {
+            left: calc(25% + clamp(100px, 22vw, 220px));
+            bottom: clamp(180px, 36vw, 380px);
+            transform: translateX(-50%);
+            border-left: clamp(30px, 6vw, 60px) solid transparent;
+            border-right: clamp(30px, 6vw, 60px) solid transparent;
+            border-bottom: clamp(50px, 9vw, 100px) solid #fff;
+            z-index: 2;
+        }
+
+        .mtn-ground {
+            position: absolute;
+            bottom: 0;
+            width: 100%;
+            height: 30px;
+            background: linear-gradient(to bottom, #2ecc71, #27ae60);
+            border-radius: 15px 15px 0 0;
+        }
+
+        .mountain-text {
+            text-align: center;
+            max-width: 700px;
+            margin-top: 30px;
+            padding: 0 15px;
+        }
+
+        .mountain-text p {
+            font-size: clamp(14px, 2vw, 17px);
+            line-height: 1.8;
+            opacity: 0.9;
+        }
+
+        /* ============ RIVER SECTION ============ */
+        #river {
+            background: linear-gradient(to bottom, #dfe6e9, #74b9ff);
+            overflow: hidden;
+        }
+
+        .river-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 40px;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .river-visual {
+            position: relative;
+            width: clamp(300px, 60vw, 500px);
+            height: clamp(280px, 50vw, 400px);
+            border-radius: 20px;
+            overflow: hidden;
+            background: linear-gradient(to bottom, #87CEEB, #4a9bd9);
+            flex-shrink: 0;
+        }
+
+        .river-bank-left {
+            position: absolute;
+            left: 0;
+            top: 0;
+            width: 30%;
+            height: 100%;
+            background: linear-gradient(to right, #27ae60, #2ecc71);
+            clip-path: polygon(0 0, 80% 0, 60% 20%, 70% 40%, 50% 60%, 65% 80%, 55% 100%, 0 100%);
+        }
+
+        .river-bank-right {
+            position: absolute;
+            right: 0;
+            top: 0;
+            width: 30%;
+            height: 100%;
+            background: linear-gradient(to left, #27ae60, #2ecc71);
+            clip-path: polygon(20% 0, 100% 0, 100% 100%, 30% 100%, 45% 80%, 30% 60%, 50% 40%, 35% 20%);
+        }
+
+        .water-flow {
+            position: absolute;
+            top: 0;
+            left: 20%;
+            width: 60%;
+            height: 100%;
+            overflow: hidden;
+        }
+
+        .water-line {
+            position: absolute;
+            width: 100%;
+            height: 3px;
+            background: linear-gradient(to right, transparent, rgba(255,255,255,0.6), transparent);
+            animation: waterFlow 3s linear infinite;
+        }
+
+        @keyframes waterFlow {
+            from { transform: translateY(-20px); }
+            to { transform: translateY(420px); }
+        }
+
+        .tree {
+            position: absolute;
+            width: 14px;
+            height: 30px;
+            background: #6d4c41;
+        }
+
+        .tree::before {
+            content: '';
+            position: absolute;
+            top: -28px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 0;
+            height: 0;
+            border-left: 16px solid transparent;
+            border-right: 16px solid transparent;
+            border-bottom: 32px solid #2d8a4e;
+        }
+
+        .tree1 { left: 5%; top: 20%; }
+        .tree2 { left: 10%; top: 55%; }
+        .tree3 { right: 5%; top: 30%; }
+        .tree4 { right: 10%; top: 65%; }
+
+        .rock {
+            position: absolute;
+            background: #636e72;
+            border-radius: 50%;
+        }
+
+        .rock1 { left: 28%; top: 35%; width: 20px; height: 12px; }
+        .rock2 { right: 30%; top: 55%; width: 25px; height: 14px; }
+        .rock3 { left: 38%; top: 78%; width: 18px; height: 10px; }
+
+        .river-info {
+            max-width: 450px;
+            padding: 0 10px;
+        }
+
+        .river-info h3 {
+            font-size: clamp(22px, 4vw, 32px);
+            color: #2980b9;
+            margin-bottom: 15px;
+        }
+
+        .river-info p {
+            font-size: clamp(14px, 2vw, 17px);
+            line-height: 1.8;
+            color: #2c3e50;
+        }
+
+        /* ============ SUNSET SECTION ============ */
+        #sunset {
+            position: relative;
+            min-height: 100vh;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .sunset-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(
+                to bottom,
+                #1a1a3e 0%,
+                #4a2c6e 20%,
+                #c0392b 40%,
+                #e74c3c 50%,
+                #f39c12 60%,
+                #f1c40f 70%,
+                #2980b9 80%,
+                #1a5276 100%
+            );
+            animation: sunsetShift 10s ease-in-out infinite alternate;
+        }
+
+        @keyframes sunsetShift {
+            0% { filter: brightness(1); }
+            100% { filter: brightness(0.85) saturate(1.3); }
+        }
+
+        .sunset-sun-main {
+            position: absolute;
+            bottom: 35%;
+            left: 50%;
+            transform: translateX(-50%);
+            width: clamp(100px, 20vw, 180px);
+            height: clamp(100px, 20vw, 180px);
+            border-radius: 50%;
+            background: radial-gradient(circle, #fff5c0, #f39c12, #e74c3c);
+            box-shadow: 0 0 80px #f39c12, 0 0 150px #e67e22;
+            animation: sunsetPulse 5s ease-in-out infinite;
+        }
+
+        @keyframes sunsetPulse {
+            0%, 100% { transform: translateX(-50%) scale(1); }
+            50% { transform: translateX(-50%) scale(1.05); }
+        }
+
+        .water-surface {
+            position: absolute;
+            bottom: 0;
+            width: 100%;
+            height: 30%;
+            background: linear-gradient(to bottom, rgba(41, 128, 185, 0.6), rgba(26, 82, 118, 0.9));
+            overflow: hidden;
+        }
+
+        .water-reflection {
+            position: absolute;
+            top: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: clamp(120px, 25vw, 200px);
+            height: 100%;
+            background: linear-gradient(to bottom, rgba(243, 156, 18, 0.5), rgba(243, 156, 18, 0.1));
+            filter: blur(3px);
+            animation: reflectionWave 3s ease-in-out infinite;
+        }
+
+        @keyframes reflectionWave {
+            0%, 100% { transform: translateX(-50%) scaleX(1); }
+            50% { transform: translateX(-50%) scaleX(1.4); }
+        }
+
+        .ripple {
+            position: absolute;
+            width: 100%;
+            height: 2px;
+            background: linear-gradient(to right, transparent, rgba(255,255,255,0.2), transparent);
+            animation: rippleMove 4s linear infinite;
+        }
+
+        @keyframes rippleMove {
+            0% { transform: translateX(-100%); }
+            100% { transform: translateX(100%); }
+        }
+
+        .palm-tree {
+            position: absolute;
+            bottom: 28%;
+            width: 6px;
+            height: clamp(50px, 10vw, 80px);
+            background: #0d0d0d;
+            z-index: 5;
+        }
+
+        .palm-tree::before {
+            content: '';
+            position: absolute;
+            top: -15px;
+            left: -18px;
+            width: 42px;
+            height: 22px;
+            background: #0d0d0d;
+            border-radius: 50% 50% 0 0;
+            clip-path: polygon(50% 0%, 0% 100%, 20% 80%, 40% 100%, 60% 80%, 80% 100%, 100% 100%);
+        }
+
+        .palm1 { left: 8%; }
+        .palm2 { left: 14%; height: clamp(35px, 7vw, 55px); }
+        .palm3 { right: 10%; }
+        .palm4 { right: 6%; height: clamp(30px, 6vw, 50px); }
+
+        .bird {
+            position: absolute;
+            z-index: 10;
+        }
+
+        .bird::before, .bird::after {
+            content: '';
+            position: absolute;
+            width: 12px;
+            height: 2px;
+            background: #0d0d0d;
+            border-radius: 50%;
+        }
+
+        .bird::before { transform: rotate(-20deg); }
+        .bird::after { left: 10px; transform: rotate(20deg); }
+
+        .bird1 { top: 20%; left: -30px; animation: birdFly 8s linear infinite; }
+        .bird2 { top: 25%; left: -60px; animation: birdFly 10s linear infinite 2s; }
+        .bird3 { top: 18%; left: -40px; animation: birdFly 12s linear infinite 4s; }
+
+        @keyframes birdFly {
+            from { transform: translateX(0); }
+            to { transform: translateX(calc(100vw + 100px)); }
+        }
+
+        .sunset-content {
+            position: relative;
+            z-index: 10;
+            text-align: center;
+            color: #fff;
+            padding: 0 20px;
+        }
+
+        .sunset-content h2 {
+            font-size: clamp(28px, 6vw, 52px);
+            text-shadow: 2px 2px 20px rgba(0,0,0,0.5);
+            margin-bottom: 20px;
+        }
+
+        .sunset-content p {
+            font-size: clamp(14px, 2.5vw, 20px);
+            text-shadow: 1px 1px 10px rgba(0,0,0,0.5);
+            max-width: 600px;
+            margin: 0 auto;
+            line-height: 1.8;
+        }
+
+        /* ============ GALLERY ============ */
+        #gallery {
+            background: #f5f5f5;
+        }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(clamp(200px, 40vw, 280px), 1fr));
+            gap: 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .gallery-card {
+            position: relative;
+            height: clamp(200px, 35vw, 300px);
+            border-radius: 15px;
+            overflow: hidden;
+            cursor: pointer;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .gallery-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 15px 35px rgba(0,0,0,0.2);
+        }
+
+        .gallery-card .card-bg {
+            width: 100%;
+            height: 100%;
+            transition: transform 0.5s;
+        }
+
+        .gallery-card:hover .card-bg {
+            transform: scale(1.1);
+        }
+
+        .card-sunrise { background: linear-gradient(135deg, #f39c12, #e74c3c, #8e44ad); }
+        .card-forest { background: linear-gradient(135deg, #27ae60, #2ecc71, #1abc9c); }
+        .card-ocean { background: linear-gradient(135deg, #2980b9, #3498db, #1abc9c); }
+        .card-desert { background: linear-gradient(135deg, #f39c12, #d35400, #e67e22); }
+        .card-snow { background: linear-gradient(135deg, #bdc3c7, #ecf0f1, #95a5a6); }
+        .card-night { background: linear-gradient(135deg, #2c3e50, #34495e, #1a1a2e); }
+
+        .gallery-card .card-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            padding: 18px;
+            background: linear-gradient(to top, rgba(0,0,0,0.8), transparent);
+            color: #fff;
+            transform: translateY(50%);
+            transition: transform 0.3s;
+        }
+
+        .gallery-card:hover .card-overlay {
+            transform: translateY(0);
+        }
+
+        .card-overlay h4 {
+            font-size: clamp(16px, 3vw, 22px);
+            margin-bottom: 5px;
+        }
+
+        .card-overlay p {
+            font-size: clamp(12px, 2vw, 14px);
+            opacity: 0.8;
+        }
+
+        /* ============ FACTS ============ */
+        .facts {
+            background: linear-gradient(135deg, #2c3e50, #3498db);
+            color: #fff;
+        }
+
+        .facts-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(clamp(150px, 30vw, 220px), 1fr));
+            gap: 20px;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .fact-card {
+            text-align: center;
+            padding: clamp(25px, 5vw, 40px) clamp(15px, 3vw, 20px);
+            background: rgba(255,255,255,0.1);
+            border-radius: 15px;
+            backdrop-filter: blur(10px);
+            transition: transform 0.3s, background 0.3s;
+        }
+
+        .fact-card:hover {
+            transform: translateY(-5px);
+            background: rgba(255,255,255,0.2);
+        }
+
+        .fact-icon {
+            font-size: clamp(32px, 6vw, 48px);
+            margin-bottom: 10px;
+        }
+
+        .fact-card h4 {
+            font-size: clamp(24px, 5vw, 36px);
+            color: #f39c12;
+            margin-bottom: 8px;
+        }
+
+        .fact-card p {
+            font-size: clamp(12px, 2vw, 15px);
+            opacity: 0.9;
+        }
+
+        /* ============ QUOTE ============ */
+        .quote-section {
+            background: linear-gradient(135deg, #1a5276, #2c3e50);
+            text-align: center;
+            padding: clamp(60px, 10vw, 120px) clamp(20px, 5vw, 50px);
+        }
+
+        .quote-section blockquote {
+            font-size: clamp(18px, 4vw, 32px);
+            color: #fff;
+            font-style: italic;
+            line-height: 1.6;
+            max-width: 800px;
+            margin: 0 auto 20px;
+        }
+
+        .quote-section cite {
+            color: #f39c12;
+            font-size: clamp(14px, 2.5vw, 18px);
+        }
+
+        /* ============ FOOTER ============ */
+        footer {
+            background: #0d0d0d;
+            color: #fff;
+            text-align: center;
+            padding: 35px 20px;
+        }
+
+        footer .footer-icons {
+            margin-bottom: 15px;
+            font-size: clamp(18px, 4vw, 24px);
+        }
+
+        footer .footer-icons span {
+            margin: 0 8px;
+            cursor: pointer;
+            transition: opacity 0.3s;
+        }
+
+        footer .footer-icons span:hover {
+            opacity: 0.6;
+        }
+
+        footer p {
+            opacity: 0.6;
+            font-size: clamp(11px, 2vw, 14px);
+        }
+
+        /* ============ SCROLL ANIMATION ============ */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.8s ease, transform 0.8s ease;
+        }
+
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* ============ MOBILE RESPONSIVE ============ */
+        @media (max-width: 768px) {
+            /* Mobile Nav */
+            .hamburger {
+                display: flex;
+            }
+
+            nav {
+                padding: 12px 20px;
+            }
+
+            nav ul {
+                position: fixed;
+                top: 0;
+                right: -100%;
+                width: 70%;
+                max-width: 280px;
+                height: 100vh;
+                background: rgba(0, 0, 0, 0.95);
+                flex-direction: column;
+                align-items: center;
+                justify-content: center;
+                gap: 30px;
+                transition: right 0.4s ease;
+            }
+
+            nav ul.active {
+                right: 0;
+            }
+
+            nav ul li a {
+                font-size: 20px;
+            }
+
+            .overlay {
+                display: none;
+                position: fixed;
+                top: 0;
+                left: 0;
+                width: 100%;
+                height: 100%;
+                background: rgba(0,0,0,0.5);
+                z-index: 999;
+            }
+
+            .overlay.active {
+                display: block;
+            }
+
+            /* Hero adjustments */
+            .sun-hero {
+                width: 80px;
+                height: 80px;
+                bottom: 30%;
+            }
+
+            /* Mountain section */
+            .mountains-scene {
+                height: 200px;
+                overflow: hidden;
+            }
+
+            /* Sunset palm trees */
+            .palm-tree {
+                bottom: 26%;
+            }
+
+            /* Gallery on mobile - show overlay always */
+            .gallery-card .card-overlay {
+                transform: translateY(0);
+            }
+
+            /* Sun section layout */
+            .sun-scene {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            /* River section layout */
+            .river-container {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .river-visual {
+                width: 100%;
+                max-width: 350px;
+                height: 300px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            nav .logo {
+                font-size: 18px;
+            }
+
+            .hero {
+                min-height: 500px;
+            }
+
+            .sun-hero {
+                width: 60px;
+                height: 60px;
+            }
+
+            .mountains-scene {
+                height: 160px;
+            }
+
+            .gallery-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .facts-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .river-visual {
+                height: 250px;
+            }
+
+            .sunset-sun-main {
+                bottom: 38%;
+            }
+        }
+
+        @media (max-width: 360px) {
+            .facts-grid {
+                grid-template-columns: 1fr;
+            }
+
+            nav ul {
+                width: 85%;
+            }
+        }
+
+        /* Landscape phone */
+        @media (max-height: 500px) and (orientation: landscape) {
+            .hero {
+                min-height: 400px;
+            }
+
+            .hero-content h1 {
+                font-size: 28px;
+            }
+
+            #sunset {
+                min-height: 80vh;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- NAV OVERLAY -->
+    <div class="overlay" id="overlay"></div>
+
+    <!-- NAVBAR -->
+    <nav>
+        <a href="#home" class="logo">🌿 Nature<span>Paradise</span></a>
+        <div class="hamburger" id="hamburger">
+            <span></span>
+            <span></span>
+            <span></span>
+        </div>
+        <ul id="navMenu">
+            <li><a href="#home" class="nav-link">Home</a></li>
+            <li><a href="#sun" class="nav-link">Sun</a></li>
+            <li><a href="#mountains" class="nav-link">Mountains</a></li>
+            <li><a href="#river" class="nav-link">River</a></li>
+            <li><a href="#sunset" class="nav-link">Sunset</a></li>
+            <li><a href="#gallery" class="nav-link">Gallery</a></li>
+        </ul>
+    </nav>
+
+    <!-- HERO -->
+    <section class="hero" id="home">
+        <div class="sky">
+            <div class="stars" id="stars"></div>
+            <div class="cloud cloud1"></div>
+            <div class="cloud cloud2"></div>
+            <div class="cloud cloud3"></div>
+            <div class="sun-hero"></div>
+            <div class="sun-reflection"></div>
+            <div class="mountain-back"></div>
+            <div class="mountain-front"></div>
+        </div>
+        <div class="hero-content">
+            <h1>🌿 Nature Paradise</h1>
+            <p>Discover the breathtaking beauty of our natural world</p>
+            <a href="#sun" class="btn">Explore Nature ↓</a>
+        </div>
+    </section>
+
+    <!-- SUN -->
+    <section id="sun">
+        <h2 class="section-title fade-in" style="color: #e67e22;">☀️ The Glorious Sun</h2>
+        <p class="section-subtitle fade-in" style="color: #8b5e3c;">The source of all life and energy on our beautiful planet</p>
+        <div class="sun-scene">
+            <div class="sun-animation fade-in">
+                <div class="sun-circle"></div>
+                <div class="sun-ray" style="transform: translate(-50%, -100%) rotate(0deg) translateY(-80px);"></div>
+                <div class="sun-ray" style="transform: translate(-50%, -100%) rotate(30deg) translateY(-80px);"></div>
+                <div class="sun-ray" style="transform: translate(-50%, -100%) rotate(60deg) translateY(-80px);"></div>
+                <div class="sun-ray" style="transform: translate(-50%, -100%) rotate(90deg) translateY(-80px);"></div>
+                <div class="sun-ray" style="transform: translate(-50%, -100%) rotate(120deg) translateY(-80px);"></div>
+                <div class="sun-ray" style="transform: translate(-50%, -100%) rotate(150deg) translateY(-80px);"></div>
+                <div class="sun-ray" style="transform: translate(-50%, -100%) rotate(180deg) translateY(-80px);"></div>
+                <div class="sun-ray" style="transform: translate(-50%, -100%) rotate(210deg) translateY(-80px);"></div>
+                <div class="sun-ray" style="transform: translate(-50%, -100%) rotate(240deg) translateY(-80px);"></div>
+                <div class="sun-ray" style="transform: translate(-50%, -100%) rotate(270deg) translateY(-80px);"></div>
+                <div class="sun-ray" style="transform: translate(-50%, -100%) rotate(300deg) translateY(-80px);"></div>
+                <div class="sun-ray" style="transform: translate(-50%, -100%) rotate(330deg) translateY(-80px);"></div>
+            </div>
+            <div class="sun-info fade-in">
+                <h3>Our Life-Giving Star</h3>
+                <p>The Sun is the heart of our solar system, a nearly perfect sphere of hot plasma burning for 4.6 billion years. It provides the energy that sustains all life on Earth, painting our skies with golden hues every morning and evening. Without it, our world would be a frozen, lifeless rock drifting through the cosmos.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- MOUNTAINS -->
+    <section id="mountains">
+        <h2 class="section-title fade-in" style="color: #ecf0f1;">🏔️ Majestic Mountains</h2>
+        <p class="section-subtitle fade-in" style="color: #bdc3c7;">Towering giants that touch the sky and inspire the soul</p>
+        <div class="mountains-scene fade-in">
+            <div class="mtn mtn1"></div>
+            <div class="mtn-snow mtn-snow1"></div>
+            <div class="mtn mtn2"></div>
+            <div class="mtn-snow mtn-snow2"></div>
+            <div class="mtn mtn3"></div>
+            <div class="mtn-ground"></div>
+        </div>
+        <div class="mountain-text fade-in">
+            <p>Mountains are Earth's most dramatic landforms, rising thousands of meters above the surrounding terrain. They are home to unique ecosystems, crystal-clear streams, and some of the most breathtaking views on the planet. From the snow-capped peaks of the Himalayas to the rolling Appalachians, mountains remind us of nature's raw power and timeless beauty.</p>
+        </div>
+    </section>
+
+    <!-- RIVER -->
+    <section id="river">
+        <h2 class="section-title fade-in" style="color: #2980b9;">🌊 Flowing Rivers</h2>
+        <p class="section-subtitle fade-in" style="color: #5a7a8a;">The lifeblood of our planet, carving paths through the landscape</p>
+        <div class="river-container">
+            <div class="river-visual fade-in">
+                <div class="river-bank-left"></div>
+                <div class="river-bank-right"></div>
+                <div class="water-flow" id="waterFlow"></div>
+                <div class="tree tree1"></div>
+                <div class="tree tree2"></div>
+                <div class="tree tree3"></div>
+                <div class="tree tree4"></div>
+                <div class="rock rock1"></div>
+                <div class="rock rock2"></div>
+                <div class="rock rock3"></div>
+            </div>
+            <div class="river-info fade-in">
+                <h3>Rivers of Life</h3>
+                <p>Rivers are the arteries of our planet, carrying fresh water from mountains to oceans. They nurture forests, sustain wildlife, and have been the cradle of human civilization for thousands of years. The gentle sound of flowing water has a calming effect, reminding us of nature's eternal rhythm and the beauty of constant movement.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- SUNSET -->
+    <section id="sunset">
+        <div class="sunset-bg"></div>
+        <div class="sunset-sun-main"></div>
+        <div class="palm-tree palm1"></div>
+        <div class="palm-tree palm2"></div>
+        <div class="palm-tree palm3"></div>
+        <div class="palm-tree palm4"></div>
+        <div class="bird bird1"></div>
+        <div class="bird bird2"></div>
+        <div class="bird bird3"></div>
+        <div class="water-surface">
+            <div class="water-reflection"></div>
+            <div class="ripple" style="top: 20%;"></div>
+            <div class="ripple" style="top: 40%; animation-delay: 1s;"></div>
+            <div class="ripple" style="top: 60%; animation-delay: 2s;"></div>
+            <div class="ripple" style="top: 80%; animation-delay: 3s;"></div>
+        </div>
+        <div class="sunset-content">
+            <h2>🌅 Golden Sunset</h2>
+            <p>As the sun dips below the horizon, it paints the sky in breathtaking shades of orange, pink, and purple. Every sunset reminds us that even endings can be beautiful, and tomorrow brings a new dawn full of possibilities.</p>
+        </div>
+    </section>
+
+    <!-- GALLERY -->
+    <section id="gallery">
+        <h2 class="section-title fade-in">🖼️ Nature Gallery</h2>
+        <p class="section-subtitle fade-in">Every scene tells a story of beauty</p>
+        <div class="gallery-grid">
+            <div class="gallery-card fade-in">
+                <div class="card-bg card-sunrise"></div>
+                <div class="card-overlay">
+                    <h4>🌅 Sunrise</h4>
+                    <p>A new beginning painted across the morning sky</p>
+                </div>
+            </div>
+            <div class="gallery-card fade-in">
+                <div class="card-bg card-forest"></div>
+                <div class="card-overlay">
+                    <h4>🌲 Forest</h4>
+                    <p>Ancient trees standing tall in emerald green</p>
+                </div>
+            </div>
+            <div class="gallery-card fade-in">
+                <div class="card-bg card-ocean"></div>
+                <div class="card-overlay">
+                    <h4>🌊 Ocean</h4>
+                    <p>Endless blue waters meeting the horizon</p>
+                </div>
+            </div>
+            <div class="gallery-card fade-in">
+                <div class="card-bg card-desert"></div>
+                <div class="card-overlay">
+                    <h4>🏜️ Desert</h4>
+                    <p>Golden sands stretching into infinity</p>
+                </div>
+            </div>
+            <div class="gallery-card fade-in">
+                <div class="card-bg card-snow"></div>
+                <div class="card-overlay">
+                    <h4>❄️ Snowscape</h4>
+                    <p>A winter wonderland of pristine white</p>
+                </div>
+            </div>
+            <div class="gallery-card fade-in">
+                <div class="card-bg card-night"></div>
+                <div class="card-overlay">
+                    <h4>🌙 Night Sky</h4>
+                    <p>Stars twinkling in the vast cosmic canvas</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- QUOTE -->
+    <section class="quote-section">
+        <blockquote class="fade-in">"In every walk with nature, one receives far more than he seeks."</blockquote>
+        <cite class="fade-in">— John Muir</cite>
+    </section>
+
+    <!-- FACTS -->
+    <section class="facts">
+        <h2 class="section-title fade-in" style="color: #fff;">🌍 Nature Facts</h2>
+        <p class="section-subtitle fade-in" style="color: #bdc3c7;">Amazing facts about our natural world</p>
+        <div class="facts-grid">
+            <div class="fact-card fade-in">
+                <div class="fact-icon">🌞</div>
+                <h4>4.6B</h4>
+                <p>Years the Sun has been shining</p>
+            </div>
+            <div class="fact-card fade-in">
+                <div class="fact-icon">🏔️</div>
+                <h4>8,849m</h4>
+                <p>Height of Mount Everest</p>
+            </div>
+            <div class="fact-card fade-in">
+                <div class="fact-icon">🌊</div>
+                <h4>6,650km</h4>
+                <p>Length of the Nile River</p>
+            </div>
+            <div class="fact-card fade-in">
+                <div class="fact-icon">🌅</div>
+                <h4>∞</h4>
+                <p>Unique sunsets in history</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="footer-icons">
+            <span>🌿</span>
+            <span>🌸</span>
+            <span>🦋</span>
+            <span>🌊</span>
+            <span>🏔️</span>
+        </div>
+        <p>&copy; 2024 Nature Paradise. Made with ❤️ for the love of nature.</p>
+    </footer>
+
+    <script>
+        // ===== HAMBURGER MENU =====
+        const hamburger = document.getElementById('hamburger');
+        const navMenu = document.getElementById('navMenu');
+        const overlay = document.getElementById('overlay');
+        const navLinks = document.querySelectorAll('.nav-link');
+
+        hamburger.addEventListener('click', () => {
+            hamburger.classList.toggle('active');
+            navMenu.classList.toggle('active');
+            overlay.classList.toggle('active');
+            document.body.style.overflow = navMenu.classList.contains('active') ? 'hidden' : '';
+        });
+
+        overlay.addEventListener('click', () => {
+            hamburger.classList.remove('active');
+            navMenu.classList.remove('active');
+            overlay.classList.remove('active');
+            document.body.style.overflow = '';
+        });
+
+        navLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                hamburger.classList.remove('active');
+                navMenu.classList.remove('active');
+                overlay.classList.remove('active');
+                document.body.style.overflow = '';
+            });
+        });
+
+        // ===== GENERATE STARS =====
+        const starsContainer = document.getElementById('stars');
+        for (let i = 0; i < 80; i++) {
+            const star = document.createElement('div');
+            star.classList.add('star');
+            star.style.left = Math.random() * 100 + '%';
+            star.style.top = Math.random() * 100 + '%';
+            const size = Math.random() * 3 + 1 + 'px';
+            star.style.width = size;
+            star.style.height = size;
+            star.style.animationDelay = Math.random() * 3 + 's';
+            star.style.animationDuration = Math.random() * 2 + 1 + 's';
+            starsContainer.appendChild(star);
+        }
+
+        // ===== GENERATE WATER FLOW =====
+        const waterFlow = document.getElementById('waterFlow');
+        for (let i = 0; i < 15; i++) {
+            const line = document.createElement('div');
+            line.classList.add('water-line');
+            line.style.top = (i * 30) + 'px';
+            line.style.animationDelay = (i * 0.3) + 's';
+            line.style.animationDuration = (Math.random() * 2 + 2) + 's';
+            waterFlow.appendChild(line);
+        }
+
+        // ===== SCROLL FADE-IN =====
+        const fadeElements = document.querySelectorAll('.fade-in');
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, {
+            threshold: 0.1,
+            rootMargin: '0px 0px -30px 0px'
+        });
+
+        fadeElements.forEach(el => observer.observe(el));
+
+        // ===== SMOOTH SCROLL =====
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth' });
+                }
+            });
+        });
+
+        // ===== PARALLAX =====
+        window.addEventListener('scroll', () => {
+            const scrolled = window.pageYOffset;
+            const sky = document.querySelector('.hero .sky');
+            if (sky && scrolled < window.innerHeight) {
+                sky.style.transform = `translateY(${scrolled * 0.25}px)`;
+            }
+        });
+    </script>
+
+</body>
+</html>
